@@ -66,16 +66,22 @@ Principal Component Analysis (PCA) is applied to reduce feature redundancy and t
 Four Unsupervised Machine Learning algorithms are implemented to identify groups of players with similar skill characteristics.
 13.1 K-Means Clustering
 K-Means divides players into a predefined number of clusters based on similarities in their attributes. The Elbow Method and evaluation metrics are used to identify a suitable number of clusters.
+
 13.2 Hierarchical (Agglomerative) Clustering
 Hierarchical clustering groups similar players by progressively combining smaller clusters into larger groups. Different linkage methods and cluster numbers are tested to identify suitable configurations.
+
 13.3 DBSCAN Clustering
 DBSCAN identifies clusters based on the density of nearby data points. It also identifies outliers or noise points that do not belong to any cluster. Different epsilon and minimum-sample values are tested.
+
 13.4 Gaussian Mixture Model (GMM)
 Gaussian Mixture Model uses probability distributions to identify player groups. Different component numbers and covariance types are evaluated to find a suitable clustering configuration.
+
 13.5 Choosing the Optimal Number of Clusters
 Different cluster numbers and model configurations are compared using clustering quality, stability, interpretability and coverage to select the most suitable settings.
+
 13.6 Best Settings for Each Model
 The best-performing configuration for each clustering algorithm is selected based on the evaluation results.
+
 14. Model Evaluation
 All four clustering algorithms are evaluated using multiple performance metrics.
 Evaluation metric	Purpose
