@@ -1,74 +1,136 @@
-FIFA 20 Player Segmentation Using Unsupervised Machine Learning
-Below is the complete project documentation for your FIFA 20 project, including the project overview, objectives, dataset description, preprocessing, EDA, PCA, clustering algorithms, model evaluation, cluster interpretation, best model selection, and final conclusion. You can use this in your Jupyter Notebook or GitHub README.
+FIFA 20 – Unsupervised Machine Learning Project
+
+Below is a neatly organized description of each topic in your FIFA 20 Player Performance Analysis project, following the sections in your Jupyter Notebook.
 1. Project Overview
-The FIFA 20 Player Segmentation Using Unsupervised Machine Learning project aims to analyze and group football players based on their skills, abilities, performance attributes, and playing characteristics. The project uses unsupervised machine learning techniques to identify similarities between players without using predefined labels. Different clustering algorithms are implemented and compared to identify the most suitable model for player segmentation. The final clusters help understand different player profiles, such as midfielders, attackers, and defenders, based on their performance attributes.
+This project uses Unsupervised Machine Learning to analyze FIFA 20 football players and group them based on their technical skills, physical abilities, and playing characteristics. Different clustering algorithms are implemented and compared to identify meaningful player groups and understand similarities between players.
 2. Problem Statement
-Football players have different skills, abilities, positions, and performance levels. Analyzing these attributes manually can be difficult when working with a large dataset. This project applies unsupervised machine learning algorithms to identify hidden patterns and group similar players based on their attributes. The aim is to discover meaningful player segments and compare clustering algorithms to select the best-performing model.
-3. Project Objectives
-The main objective of this project is to perform player segmentation using unsupervised machine learning. It involves analyzing player attributes, cleaning and preparing the dataset, identifying important features, applying feature scaling and dimensionality reduction, implementing different clustering algorithms, evaluating their performance using clustering metrics, and selecting the best model based on the overall evaluation.
-4. Dataset Description
-The project uses the FIFA 20 player dataset, which contains information about football players, including their age, nationality, club, position, overall rating, potential, physical attributes, and technical skills. The original dataset contains approximately 18,278 player records. Goalkeepers are separated from outfield players, and the final clustering analysis focuses on 16,242 outfield players.
-5. Libraries Used
-The project uses Python libraries such as Pandas and NumPy for data handling and numerical operations, Matplotlib and Seaborn for data visualization, Scikit-learn for preprocessing, dimensionality reduction, clustering, and evaluation, and YData Profiling for automated exploratory data analysis. The warnings library is also used to manage unnecessary warning messages.
-6. Data Loading and Basic Checks
-The FIFA 20 dataset is loaded into a Pandas DataFrame. Basic checks are performed to understand the dataset structure, including the number of rows and columns, data types, column names, missing values, duplicate records, and statistical information. These checks help identify data quality issues before preprocessing.
-7. Data Cleaning and Preprocessing
-Data cleaning is performed to improve dataset quality and prepare it for machine learning. Unnecessary columns are removed, missing values are checked and handled, duplicate records are identified, and inconsistent values are cleaned. Certain player attributes are converted into appropriate numerical formats. Categorical variables such as preferred foot and work rate are encoded into numerical values. Goalkeepers are separated because their skills differ from those of outfield players. Redundant summary attributes are also removed where necessary to avoid unnecessary duplication of information.
-8. Exploratory Data Analysis (EDA)
-Exploratory Data Analysis is performed to understand the characteristics and distribution of FIFA 20 players. A YData Profiling report is generated to examine the dataset automatically. Numerical and categorical features are analyzed using histograms, count plots, box plots, and other visualizations. Player attributes such as age, overall rating, potential, height, weight, and performance skills are explored. Correlation analysis is also performed to understand relationships between numerical features and identify useful attributes for clustering.
-9. Feature Selection
-Feature selection is performed to identify relevant player attributes for clustering. Important technical, physical, and performance-related features are selected to represent player characteristics. Unnecessary columns, identifiers, and redundant attributes are excluded so that the clustering algorithms can focus on meaningful player information.
-10. Feature Scaling
-Feature scaling is applied to bring numerical features onto a comparable scale. This is important because player attributes may have different numerical ranges, and clustering algorithms such as K-Means are sensitive to differences in feature magnitudes. StandardScaler is used to standardize the selected numerical features before applying dimensionality reduction and clustering.
-11. Dimensionality Reduction Using PCA
-Principal Component Analysis (PCA) is applied to reduce the dimensionality of the selected player attributes while retaining important information. In this project, PCA is used to retain approximately 95% of the explained variance, reducing the feature space to 34 principal components. This helps simplify the data representation and supports efficient clustering.
-12. Clustering Algorithms Implemented
-Four unsupervised machine learning algorithms are implemented and compared in this project.
+Football clubs evaluate players using several attributes, including attacking skills, defending abilities, passing, speed, stamina, and physical strength. Analyzing these attributes individually can make player comparison difficult. This project uses clustering techniques to group players with similar skill profiles and support player analysis, scouting, recruitment, and squad planning.
+3. Domain Analysis
+Domain: Sports and Football Analytics
 
-K-Means Clustering: K-Means divides players into a predefined number of clusters by grouping players according to their similarity and distance from cluster centroids.
+The project focuses on football player performance analysis using FIFA 20 data.
 
-Hierarchical Clustering: Hierarchical or Agglomerative Clustering groups similar players by progressively combining smaller clusters into larger groups.
+The major attributes include:
+- Personal Attributes: Age, nationality, club, preferred foot and playing position.
+- Attacking Attributes: Finishing, crossing, heading accuracy and short passing.
+- Skill Attributes: Dribbling, ball control, curve and long passing.
+- Movement Attributes: Acceleration, sprint speed, agility and balance.
+- Power Attributes: Shot power, jumping, stamina and strength.
+- Mentality Attributes: Vision, aggression, positioning and interceptions.
+- Defending Attributes: Marking, standing tackle and sliding tackle.
+4. Target Attribute
+This is an Unsupervised Machine Learning project, so there is no predefined target variable. The clustering algorithms automatically generate cluster labels based on similarities between player attributes. These clusters are subsequently interpreted using player skill profiles and actual playing positions.
+5. Importing Libraries
+The project uses Python libraries for data processing, visualization, feature engineering, dimensionality reduction, clustering and model evaluation.
+- NumPy: Numerical calculations.
+- Pandas: Data loading and manipulation.
+- Matplotlib: Graphical visualization.
+- Seaborn: Statistical visualization.
+- YData Profiling: Automated exploratory data analysis.
+- Scikit-learn: Feature scaling, PCA, clustering and evaluation metrics.
+6. Loading the Dataset
+The FIFA 20 player dataset is loaded using Pandas. It contains information about 18,278 football players, including their personal details, clubs, playing positions, overall ratings and different performance attributes.
+7. Basic Checks
+Basic checks are performed to understand the dataset structure and quality. These include:
+- Checking dataset dimensions.
+- Viewing the first and last records.
+- Checking column names and data types.
+- Identifying missing values.
+- Checking duplicate records.
+- Understanding numerical and categorical columns.
+8. Data Cleaning
+Data cleaning is performed to improve dataset quality before applying machine learning algorithms. The process includes handling missing values, removing duplicate records, checking inconsistent values, preparing player position information and separating goalkeepers from outfield players.
 
-DBSCAN: Density-Based Spatial Clustering of Applications with Noise identifies dense groups of similar players and separates records that do not belong to dense regions as noise.
+Dataset separation:
+- Total players: 18,278
+- Goalkeepers separated: 2,036
+- Outfield players retained: 16,242
+Goalkeepers are analyzed separately because their specialist attributes differ significantly from those of outfield players.
+9. Exploratory Data Analysis (EDA)
+EDA is performed to understand player characteristics, distributions, relationships and patterns in the dataset before model development.
+9.1 Profile Report
+An automated EDA report is generated using YData Profiling to examine dataset statistics, missing values, distributions, correlations and potential data-quality issues.
+9.2 Univariate Analysis – Numerical Columns
+Numerical attributes are analyzed individually using histograms, distribution plots and descriptive statistics to understand player age, ratings, physical abilities and skill distributions.
+9.3 Univariate Analysis – Categorical Columns
+Categorical attributes such as nationality, club, preferred foot and playing positions are examined using count plots and frequency distributions.
+9.4 Correlation Analysis
+A correlation heatmap is created to identify relationships between player skill attributes. Highly correlated features are examined to understand redundancy and support the decision to apply PCA.
+10. Feature Engineering
+Feature engineering involves selecting and preparing relevant player attributes for clustering. The project focuses on technical, attacking, defending, movement, power and mentality features. The selected features help the algorithms identify similarities between outfield players based on their playing characteristics.
+11. Feature Scaling – StandardScaler
+StandardScaler is applied to standardize the selected numerical features. This ensures that attributes contribute on comparable scales during distance-based clustering and prevents features with larger numerical values from dominating the results.
+12. Dimensionality Reduction – PCA
+Principal Component Analysis (PCA) is applied to reduce feature redundancy and transform correlated attributes into uncorrelated principal components. The number of components is selected to retain at least 95% of the explained variance while reducing the dimensionality of the dataset.
+13. Model Training
+Four Unsupervised Machine Learning algorithms are implemented to identify groups of players with similar skill characteristics.
+13.1 K-Means Clustering
+K-Means divides players into a predefined number of clusters based on similarities in their attributes. The Elbow Method and evaluation metrics are used to identify a suitable number of clusters.
+13.2 Hierarchical (Agglomerative) Clustering
+Hierarchical clustering groups similar players by progressively combining smaller clusters into larger groups. Different linkage methods and cluster numbers are tested to identify suitable configurations.
+13.3 DBSCAN Clustering
+DBSCAN identifies clusters based on the density of nearby data points. It also identifies outliers or noise points that do not belong to any cluster. Different epsilon and minimum-sample values are tested.
+13.4 Gaussian Mixture Model (GMM)
+Gaussian Mixture Model uses probability distributions to identify player groups. Different component numbers and covariance types are evaluated to find a suitable clustering configuration.
+13.5 Choosing the Optimal Number of Clusters
+Different cluster numbers and model configurations are compared using clustering quality, stability, interpretability and coverage to select the most suitable settings.
+13.6 Best Settings for Each Model
+The best-performing configuration for each clustering algorithm is selected based on the evaluation results.
+14. Model Evaluation
+All four clustering algorithms are evaluated using multiple performance metrics.
+Evaluation metric	Purpose
+Silhouette Score	Measures cluster separation and compactness.
+Davies-Bouldin Index	Measures similarity between clusters; lower is better.
+Calinski-Harabasz Index	Measures separation between clusters.
+Stability (ARI)	Measures consistency of clustering results.
+NMI	Measures association between generated clusters and actual player positions.
+Coverage	Measures how many players are assigned to clusters rather than noise.
+These metrics provide a comprehensive comparison rather than relying on a single evaluation score.
+15. Cluster Interpretation
+The generated clusters are analyzed using skill profiles, heatmaps, player positions and cluster summaries. This helps identify the characteristics that distinguish each group and understand the playing styles represented by the clusters.
+16. Practical Meaning of Player Clusters
+The identified player groups are interpreted based on their dominant skill characteristics.
+- Midfielders: Strong short passing, vision and ball-control characteristics.
+- Attackers: Strong finishing, positioning and penalty-related characteristics.
+- Defenders: Strong tackling, marking and interception characteristics.
+These are analytical cluster descriptions, not official player positions.
+17. Final Model Selection
+Selected best model
+K-Means Clustering – 3 Clusters
 
-Gaussian Mixture Model (GMM): GMM uses probability distributions to assign players to clusters based on the likelihood that they belong to different groups.
-13. Hyperparameter Tuning
-Hyperparameter tuning is performed to identify suitable clustering configurations. Different parameter values are tested to improve the clustering results. For K-Means, different cluster counts and initialization settings are evaluated. For Hierarchical Clustering, linkage and cluster settings are considered. DBSCAN parameters such as epsilon and minimum samples are adjusted, while GMM configurations are evaluated using different component settings. The selected K-Means configuration uses 3 clusters and 20 initializations.
-14. Model Evaluation and Comparison
-The four clustering algorithms are evaluated using multiple metrics because unsupervised learning does not have a single accuracy score like supervised classification. The Silhouette Score measures how well-separated the clusters are, the Davies-Bouldin Index evaluates cluster similarity, the Calinski-Harabasz Index measures cluster separation, and stability analysis evaluates consistency across runs. NMI is also used to compare cluster assignments, and the noise percentage is considered for DBSCAN.
-Model Evaluation Results
-Model	Silhouette Score	Davies-Bouldin Index	Calinski-Harabasz Index
-K-Means	0.2196	1.5313	2005.9159
-GMM	0.2195	1.5312	2005.7467
-Hierarchical	0.1743	1.6701	1664.9573
-DBSCAN	0.1119	1.0768	5.5158
-Additional Evaluation Results
-Model	Stability ARI	NMI	Noise %	Average Rank
-K-Means	0.9577	0.2943	0%	1.50
-GMM	0.9449	0.2922	0%	2.00
-Hierarchical	0.5027	0.3469	0%	2.67
-DBSCAN	0.7750	0.0019	16.3%	3.33
-Based on the overall comparison, K-Means achieves the best average rank of 1.50, making it the selected model. Although DBSCAN has a lower Davies-Bouldin Index, its other evaluation results are comparatively weaker. K-Means and GMM have similar Silhouette Scores, but K-Means performs better in the overall ranking and stability comparison.
-15. Best Model Selection – K-Means Clustering
-Based on the evaluation of all four algorithms, K-Means Clustering is selected as the best-performing model for this project. It achieves the highest overall ranking with an average rank of 1.50 and provides stable clustering results. The selected model groups the 16,242 outfield players into three clusters based on their skills, abilities, and performance attributes.
-16. Cluster Analysis and Interpretation
-The selected K-Means model identifies three player groups:
-Cluster	Number of Players	Identified Player Profile
-Cluster 0	5,906	Midfielder-oriented profile
-Cluster 1	5,161	Attacker-oriented profile
-Cluster 2	5,175	Defender-oriented profile
-Cluster 0 – Midfielder-oriented profile: This group contains players with comparatively strong short passing and vision attributes, representing a midfielder-oriented performance profile.
+Based on the overall average ranking of the evaluation criteria, K-Means with three clusters is selected as the best-performing model.
+Metric	K-Means result
+Number of clusters	3
+Silhouette Score	0.2196
+Davies-Bouldin Index	1.5313
+Calinski-Harabasz Index	2005.9159
+Stability (ARI)	0.9577
+Noise	0%
+K-Means provides strong stability, complete player coverage and competitive clustering quality compared with the other algorithms.
+18. Model Comparison Graph
+A final line graph is generated to compare the normalized evaluation scores of K-Means, Hierarchical Clustering, DBSCAN and GMM. This visualization makes it easier to understand the strengths and weaknesses of each algorithm and supports the final model selection.
 
-Cluster 1 – Attacker-oriented profile: This group contains players with comparatively strong finishing and penalty attributes, representing an attacker-oriented performance profile.
-
-Cluster 2 – Defender-oriented profile: This group contains players with comparatively strong tackling and sliding tackle attributes, representing a defender-oriented performance profile.
-
-These are interpretations based on the characteristics of each cluster, rather than predefined labels used to train the model.
-17. Visualizations
-Different visualizations are used to understand and present the clustering results. These include feature distribution plots, correlation heatmaps, PCA visualizations, cluster distribution plots, cluster comparison graphs, and model evaluation comparison charts. These visualizations help explain how players are grouped and how the different clustering algorithms perform.
-18. Project Outcomes
-The project successfully applies four unsupervised machine learning algorithms to FIFA 20 player data and compares their performance using multiple evaluation metrics. The analysis identifies three player groups with different performance characteristics. K-Means is selected as the best overall model based on the average evaluation rank and stability results. The project demonstrates how clustering can be used to explore player similarities and discover patterns in football performance data.
-19. Future Enhancement
-The project can be further improved by including additional player performance statistics, testing other clustering algorithms, exploring different dimensionality reduction techniques, and developing an interactive dashboard to allow users to explore player groups. The resulting player segments could also be used as a starting point for exploratory scouting and player comparison.
-20. Final Conclusion
-The FIFA 20 Player Segmentation project focuses on analyzing and grouping football players based on their skills, abilities, and performance attributes using Unsupervised Machine Learning techniques. The project includes data cleaning, exploratory data analysis, feature selection, feature scaling, and dimensionality reduction using PCA. Four clustering algorithms—K-Means, Hierarchical Clustering, DBSCAN, and Gaussian Mixture Model (GMM)—are implemented and evaluated using multiple performance metrics. Based on the overall comparison, K-Means Clustering is selected as the best-performing model, achieving an average rank of 1.50 and identifying three player groups among 16,242 outfield players. The results demonstrate how Unsupervised Machine Learning can discover patterns and similarities between players, supporting player segmentation, football performance analysis, and exploratory scouting. Although the clustering results show useful patterns, the Silhouette Score of approximately 0.22 indicates that the separation between clusters is moderate and could be improved in future work.
+A second graph compares silhouette scores against different cluster numbers to examine clustering performance during model tuning.
+19. Conclusion
+This project successfully applies Unsupervised Machine Learning to FIFA 20 player data. After data cleaning, feature engineering, StandardScaler and PCA, four clustering algorithms are trained and evaluated. Based on the overall evaluation and average ranking, K-Means with three clusters is selected as the best model. The 16,242 outfield players are grouped into three skill-based categories, interpreted as midfielders, attackers and defenders. The project demonstrates how clustering techniques can identify player similarities and provide useful insights for football analytics, player scouting and squad planning.
+20. Limitations and Future Scope
+Limitations:
+- FIFA 20 ratings may not fully represent real-world football performance.
+- Clustering results depend on selected features.
+- Player roles can overlap between different groups.
+- PCA may not preserve every useful clustering pattern.
+- Results from one FIFA edition may not generalize to other editions.
+Future Scope:
+- Analyze FIFA datasets from multiple editions.
+- Include real-world match statistics.
+- Develop an interactive player-analysis dashboard.
+- Build a player similarity and recommendation system.
+- Validate the generated clusters with football experts.
+21. Challenges Faced
+1. Handling a large dataset containing thousands of players.
+2. Selecting relevant features for clustering.
+3. Identifying the optimal number of clusters.
+4. Tuning DBSCAN parameters.
+5. Reducing feature redundancy using PCA.
+6. Comparing multiple clustering algorithms.
+7. Interpreting generated clusters using football-related characteristics.
